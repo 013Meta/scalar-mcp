@@ -71,14 +71,15 @@ SCALAR_API_KEY=sc_live_... python3 scalar_mcp_stdio.py
 }
 ```
 
-## Available Tools (16)
+## Available Tools (17)
 
 | Tool | Description |
 |------|-------------|
-| `scalar_microstructure` | Live 20-level HyperCore & HIP-3 L2 telemetry: mid, spread, top-5 imbalance, 60s OFI, Stoikov microprice skew, mark-oracle basis, and all-in exit-sweep ladder |
+| `scalar_microstructure` | Live HyperCore & HIP-3 L2 telemetry: mid, spread, top-5 imbalance, 60s OFI, Stoikov microprice skew, mark-oracle basis, and all-in exit-sweep ladder |
 | `scalar_footprint` | Rolling 12h volume footprint clusters (`Bid x Ask`, Point of Control, delta, imbalances) across `1m`–`1d` intervals |
-| `scalar_l2_coverage` | Live Cloudflare R2 `l2_v2` cold Zstd Parquet archive manifest by coin, stream (`l2_book`, `trades`, `asset_ctx`), and date range |
-| `scalar_l2_export` | Time-bounded presigned R2 GET URLs for direct DuckDB / Polars Parquet queries ($0 egress; Desk tier) |
+| `scalar_l2_coverage` | Live Cloudflare R2 `l2_v2` cold Zstd Parquet archive manifest by coin, stream (`bbo`, `l2_book`, `l2_book_20`, `trades`, `asset_ctx`), and date range |
+| `scalar_l2_quality` | Verifiable daily compaction manifest (`_quality.json`): uptime %, p50/p95/max gap ms, duplicates removed, disconnect windows, and Parquet SHA-256 |
+| `scalar_l2_export` | Time-bounded presigned R2 GET URLs for daily deduplicated `l2_v2` Parquet slices (`bbo` @ 200ms, `l2_book` 5-lvl @ 500ms, `l2_book_20` 20-lvl depth, `trades`, `asset_ctx`; $0 egress; Desk tier) |
 | `scalar_wallet_xray` | Hyperliquid wallet fill statistics (empirical CVaR, PSR/DSR, MinTRL, Fractional Kelly, VWAP drift) |
 | `scalar_candles` | Normalized epoch-ms Hyperliquid perpetual candles (cursor-paged) |
 | `scalar_regime` | Saved universe regime snapshots (`velocity_score`, `vol_expansion`, `mom_z`, `volume_surge`) |
